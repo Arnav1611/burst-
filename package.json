@@ -40,7 +40,8 @@
     "@types/ws": "*",
     "playwright": "^1.63.0",
     "typescript": "~6.0.3",
-    "vitest": "*"
+    "vitest": "*",
+    "wrangler": "4.177.0"
   },
   "scripts": {
     "start": "expo start",

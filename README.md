@@ -32,7 +32,8 @@ phones. Create a room, share the code, and start. AI players take any open seats
 | `packages/game-engine` | Rules and state machine (GAME_LOGIC.md 2 to 8) |
 | `packages/bot-engine` | AI (GAME_LOGIC.md 9) |
 | `packages/room` | One online table: seats, timers, AI turns, reconnection, and the message format |
-| `server` | WebSocket server, room files, and hosting of the browser version |
+| `server/src` | Rooms (`hub.ts`), and the Node server with room files and the browser version |
+| `server/cloudflare` | The same rooms on Cloudflare |
 | `src/app`, `src/components`, `src/game` | Screens and the connection to the server |
 
 ## How online play works
@@ -50,6 +51,11 @@ phones. Create a room, share the code, and start. AI players take any open seats
 The timings are in `packages/room/src/room.ts`.
 
 ## Put it online
+
+**Cloudflare, free and without a card:** in Workers & Pages, import the repository and deploy.
+`wrangler.jsonc` holds every setting. Its `name` must match the project's name on Cloudflare. Each
+push to the main branch updates the site. Games are saved, so they continue after an update. To try
+it on your own computer, run `npx wrangler dev`.
 
 **Render, free:** connect the repository as a Blueprint. `render.yaml` holds every setting, and each
 push to the main branch updates the site. The free plan sleeps after 15 minutes without players,
