@@ -1,0 +1,16 @@
+# Render reads this file and sets the whole site up by itself.
+services:
+  - type: web
+    name: burst
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && EXPO_OFFLINE=1 npm run build:web
+    startCommand: npx tsx server/src/index.ts
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: 22.24.0
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
